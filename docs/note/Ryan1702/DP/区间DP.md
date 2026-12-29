@@ -20,7 +20,7 @@ ll read()
 }
 void print(ll x)
 {
-    if(x>10) print(x/10);
+    if(x>=10) print(x/10);
     putchar('0'+x%10);
 }
 int main()
@@ -40,7 +40,7 @@ int main()
         for(int i=0;i<m;i++) dp[i][i]=a[r][i]<<1;
         for(int len=2;len<=m;len++)
         {
-            for(int i=0;i<m;i++)
+            for(int i=0;i+len<=m;i++)
             {
                 int j=i+len-1;
                 dp[i][j]=max((a[r][i]<<1)+(dp[i+1][j]<<1),(a[r][j]<<1)+(dp[i][j-1]<<1));
